@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, "Times New Roman", serif;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #fff4b0 0%,
+            #d4af37 35%,
+            #9b721c 70%,
+            #5d4210 100%
+        );
+}
+
+/* Background Glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.35), transparent 25%),
+        radial-gradient(circle at 80% 80%, rgba(255,255,255,.2), transparent 25%);
+    pointer-events: none;
+}
+
+/* Card */
+
+.card {
+    width: 92%;
+    max-width: 450px;
+    max-height: 94vh;
+    overflow-y: auto;
+
+    padding: 30px 25px;
+
+    text-align: center;
+
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 2px solid rgba(255,255,255,.7);
+    border-radius: 30px;
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.3);
+
+    position: relative;
+    z-index: 10;
+}
+
+/* Title */
+
+#title {
+    color: #4a3215;
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.3;
+    margin-bottom: 28px;
+}
+
+/* Button */
+
+#start-btn {
+    border: none;
+    border-radius: 50px;
+
+    padding: 17px 32px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5a2b,
+            #d4af37
+        );
+
+    box-shadow:
+        0 8px 20px rgba(90,55,10,.35);
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+#start-btn:hover {
+    transform: scale(1.06);
+}
+
+#start-btn:active {
+    transform: scale(.95);
+}
+
+/* Main Reveal */
+
+#final-reveal {
+    display: none;
+    opacity: 0;
+    transform: translateY(25px);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+}
+
+#final-reveal.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Photo Area */
+
+.photo-area {
+    position: relative;
+
+    width: 100%;
+    max-width: 350px;
+
+    margin: 10px auto 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+}
+
+/* Photo */
+
+.photo {
+    width: 100%;
+    max-width: 290px;
+
+    border-radius: 22px;
+    border: 5px solid #d4af37;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.3);
+
+    opacity: 0;
+    transform: scale(.6);
+
+    transition:
+        opacity 2s ease,
+        transform 2s ease;
+
+    position: relative;
+    z-index: 3;
+}
+
+.photo.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Orbit */
+
+.orbit {
+    position: absolute;
+
+    width: 115%;
+    height: 115%;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    opacity: 0;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+.orbit.show {
+    opacity: 1;
+
+    animation:
+        rotateOrbit 14s linear infinite;
+}
+
+/* Orbit Items */
+
+.orbit span {
+    position: absolute;
+
+    font-size: 28px;
+
+    transform:
+        translate(-50%, -50%);
+
+    filter:
+        drop-shadow(0 0 7px gold);
+
+    animation:
+        sparkle 1.5s ease-in-out infinite;
+}
+
+.orbit span:nth-child(1) {
+    left: 50%;
+    top: 3%;
+}
+
+.orbit span:nth-child(2) {
+    left: 97%;
+    top: 25%;
+}
+
+.orbit span:nth-child(3) {
+    left: 90%;
+    top: 78%;
+}
+
+.orbit span:nth-child(4) {
+    left: 50%;
+    top: 97%;
+}
+
+.orbit span:nth-child(5) {
+    left: 10%;
+    top: 78%;
+}
+
+.orbit span:nth-child(6) {
+    left: 3%;
+    top: 25%;
+}
+
+/* Orbit Rotation */
+
+@keyframes rotateOrbit {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+    }
+}
+
+/* Sparkle */
+
+@keyframes sparkle {
+
+    0% {
+        opacity: .5;
+        scale: .8;
+    }
+
+    50% {
+        opacity: 1;
+        scale: 1.25;
+    }
+
+    100% {
+        opacity: .5;
+        scale: .8;
+    }
+}
+
+/* Background Stars */
+
+.star {
+    position: fixed;
+
+    z-index: 2;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    animation:
+        twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+
+    0% {
+        opacity: 0;
+        transform: scale(.3) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(180deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(.3) rotate(360deg);
+    }
+}
+
+/* Typing Message */
+
+.full-text {
+    margin-top: 22px;
+
+    padding: 0 8px;
+
+    color: #3e2b18;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    line-height: 1.8;
+
+    white-space: pre-line;
+
+    min-height: 180px;
+}
+
+/* Typing Cursor */
+
+#typing::after {
+    content: "|";
+
+    animation:
+        blink .8s infinite;
+}
+
+@keyframes blink {
+
+    0%, 50% {
+        opacity: 1;
+    }
+
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+
+    .card {
+        width: 94%;
+        padding: 24px 18px;
+    }
+
+    #title {
+        font-size: 27px;
+    }
+
+    #start-btn {
+        font-size: 16px;
+        padding: 15px 25px;
+    }
+
+    .photo {
+        max-width: 260px;
+    }
+
+    .orbit span {
+        font-size: 23px;
+    }
+
+    .full-text {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <div id="title">
+        Level 30: Still my favorite view. 🎂❤️
+    </div>
+
+    <button id="start-btn">
+        💖 Click For Surprise 💖
+    </button>
+
+    <div id="final-reveal">
+
+        <div class="photo-area">
+
+            <img
+                src="Untitled.jpg"
+                class="photo"
+                id="photo"
+                alt="Birthday Photo"
+            >
+
+            <div
+                class="orbit"
+                id="orbit"
+            >
+
+                <span>⭐</span>
+                <span>🎂</span>
+                <span>⭐</span>
+                <span>🎂</span>
+                <span>⭐</span>
+                <span>🎂</span>
+
+            </div>
+
+        </div>
+
+        <div
+            class="full-text"
+            id="typing"
+        ></div>
+
+    </div>
+
+</div>
+
+<audio
+    id="music"
+    preload="auto"
+>
+
+    <source
+        src="Happy Birthday.mp3"
+        type="audio/mpeg"
+    >
+
+</audio>
+
+<script>
+
+/* Elements */
+
+const btn =
+    document.getElementById("start-btn");
+
+const reveal =
+    document.getElementById("final-reveal");
+
+const photo =
+    document.getElementById("photo");
+
+const orbit =
+    document.getElementById("orbit");
+
+const music =
+    document.getElementById("music");
+
+const typingBox =
+    document.getElementById("typing");
+
+
+/* Birthday Message */
+
+const message =
+`Happy 30th!
+Chapter 30: The best is yet to come.
+
+I’m so incredibly proud of the woman you’ve become.
+
+Keep chasing your dreams, and always remember
+that I’m in your corner.
+
+Love you, Happy Birthday my love! 🎂❤️🎈`;
+
+
+/* Start */
+
+btn.addEventListener(
+    "click",
+    startSurprise
+);
+
+
+function startSurprise() {
+
+    /* Prevent double click */
+
+    btn.disabled = true;
+
+
+    /* Start Music */
+
+    music.currentTime = 0;
+
+    music.volume = 1;
+
+    music.play().catch(
+        error => {
+            console.log(
+                "Music error:",
+                error
+            );
+        }
+    );
+
+
+    /* Hide Button */
+
+    btn.style.transition = "1s";
+
+    btn.style.opacity = "0";
+
+    btn.style.transform =
+        "scale(.7)";
+
+
+    setTimeout(() => {
+
+        btn.style.display =
+            "none";
+
+    }, 1000);
+
+
+    /* Stars */
+
+    createStars();
+
+
+    /* Show Content */
+
+    setTimeout(() => {
+
+        reveal.classList.add("show");
+
+    }, 700);
+
+
+    /* Photo */
+
+    setTimeout(() => {
+
+        photo.classList.add("show");
+
+    }, 900);
+
+
+    /* Orbit */
+
+    setTimeout(() => {
+
+        orbit.classList.add("show");
+
+    }, 2600);
+
+
+    /* Typing */
+
+    setTimeout(() => {
+
+        typeWriter();
+
+    }, 3500);
+
+}
+
+
+/* Create Stars */
+
+function createStars() {
+
+    const totalStars = 45;
+
+    for (
+        let i = 0;
+        i < totalStars;
+        i++
+    ) {
+
+        const star =
+            document.createElement("div");
+
+        star.className =
+            "star";
+
+        star.textContent =
+            "⭐";
+
+        star.style.left =
+            Math.random() * 100 + "vw";
+
+        star.style.top =
+            Math.random() * 100 + "vh";
+
+        star.style.fontSize =
+            12 +
+            Math.random() * 22 +
+            "px";
+
+        star.style.animationDelay =
+            Math.random() * 5 +
+            "s";
+
+        star.style.animationDuration =
+            2 +
+            Math.random() * 3 +
+            "s";
+
+        document.body.appendChild(
+            star
+        );
+    }
+}
+
+
+/* Typing */
+
+function typeWriter() {
+
+    let i = 0;
+
+    typingBox.textContent =
+        "";
+
+    function write() {
+
+        if (
+            i <
+            message.length
+        ) {
+
+            typingBox.textContent +=
+                message.charAt(i);
+
+            i++;
+
+            setTimeout(
+                write,
+                55
+            );
+        }
+    }
+
+    write();
+}
+
+</script>
+
+</body>
+
+</html>
